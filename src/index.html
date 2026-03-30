@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My App - Villones</title>
+    <title>Rhafael Villones | Portfolio</title>
     <link rel="stylesheet" href="./output.css" />
-    <link rel="icon" href="../favicon.ico" />
     <script src="../js/theme-init.js"></script>
     <link
       rel="stylesheet"
@@ -20,19 +19,15 @@
         <div class="flex justify-between items-center">
           <!-- logo -->
           <div class="flex items-center gap-2">
-            <img
-              class="size-8"
-              src="../images/apple-touch-icon.webp"
-              alt="logo"
-            />
-            <span class="text-xl font-bold">MyApp</span>
+            <span class="text-xl font-bold">Rhafael.V</span>
           </div>
           <!-- nav -->
           <nav class="headerNav">
             <ul>
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About</a></li>
-              <li><a href="#services">Services</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#experience">Experience</a></li>
               <li><a href="#contact">Contact</a></li>
               <li>
                 <a href=""><button id="themeToggle">🌙</button></a>
@@ -51,88 +46,277 @@
       </div>
     </header>
 
-    <section class="pt-36 pb-12 md:pt-44 md:pb-20">
+    <section id="home" class="pt-36 pb-12 md:pt-44 md:pb-20">
       <div class="container">
         <!-- wrapper -->
         <div class="grid grid-cols-1 gap-12 items-center lg:grid-cols-2">
           <!-- img -->
-          <div>
+          <div class="flex justify-center">
             <img
-              class="rounded-xl shadow-md object-cover"
-              src="../images/banner-home.webp"
-              alt="this is 2 people working together"
+              class="object-cover mx-auto"
+              src="../images/Screenshot_2026-03-30_082557-removebg-preview.png"
+              alt="Portfolio banner"
             />
           </div>
           <!-- details -->
           <div>
             <span class="uppercase text-blue-600 font-bold"
-              >about our program</span
+              >Welcome to my portfolio</span
             >
-            <h2 class="title">We Deliver Innovative Solutions</h2>
+            <h2 class="title">Rhafael Ruiz S. Villones</h2>
+            <p class="text-lg font-semibold mb-2">
+              Computer Engineering Student
+            </p>
             <p class="mb-6">
-              Founded in 2025, we help businesses transform their ideas into
-              reality through cutting- edge technology and expert consulting
-              services. Our team of 50+ professionals delivers measurable
-              results.
+              I'm a passionate computer engineer student at STI College San
+              Pablo with expertise in software development, embedded systems,
+              and application design. Currently serving as Internal Vice
+              President of the Amplified Computer Engineering Society, I'm
+              committed to creating innovative solutions through technology.
             </p>
             <!-- button -->
             <ul class="flex flex-col gap-4 md:flex-row">
-              <li><a class="btn btn--blue" href="#">Learn More</a></li>
-              <li><a class="btn btn--gray" href="#">Contact Us</a></li>
+              <li><a class="btn btn--blue" href="#contact">Get In Touch</a></li>
+              <li>
+                <a class="btn btn--gray" href="#experience">View Experience</a>
+              </li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="services" class="py-12 md:py-20">
+    <section id="skills" class="py-12 md:py-20">
       <div class="container">
         <!-- title -->
         <div class="text-center mb-12">
-          <h2 class="title">Our Web Services</h2>
-          <p>Professional solutions tailored to boost your online presence</p>
+          <h2 class="title">Technical Skills</h2>
+          <p>
+            Expertise across multiple programming languages and technologies
+          </p>
+        </div>
+        <!-- search -->
+        <div class="flex justify-center mb-8">
+          <input
+            type="text"
+            id="skillsSearch"
+            placeholder="Search skills by name or type"
+            class="w-full max-w-md px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
         </div>
         <!-- wrapper -->
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          id="skillsGrid"
+        >
           <!-- card1 -->
-          <div class="card">
-            <img
-              src="../images/card-icon-web-development.webp"
-              alt="web development"
-            />
-            <h3>Web Development</h3>
-            <p>
-              Custom websites built with modern frameworks like Next.js and
-              React for optimal performance.
-            </p>
-            <a href="#">View Packages &rarr;</a>
+          <div class="card" data-editable data-item-type="skill">
+            <h3>Programming Languages</h3>
+            <p>C, C++, C#, Python, Java, Dart</p>
+            <div class="btn-group">
+              <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+              <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+            </div>
           </div>
           <!-- card2 -->
-          <div class="card">
-            <img
-              src="../images/card-icon-ui-ux-design.webp"
-              alt="ui-ux-design"
-            />
-            <h3>UI/UX Design</h3>
+          <div class="card" data-editable data-item-type="skill">
+            <h3>Embedded & Hardware</h3>
             <p>
-              Beautiful interfaces designed to convert visitors with strategic
-              user experience flows.
+              Arduino, Raspberry Pi, Sensors, Actuators, Peripherals,
+              Communication Protocols
             </p>
-            <a href="#">See Portfolio &rarr;</a>
+            <div class="btn-group">
+              <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+              <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+            </div>
           </div>
           <!-- card3 -->
-          <div class="card">
-            <img
-              src="../images/card-icon-seo-optimization.webp"
-              alt="seo-optimization"
-            />
-            <h3>SEO Optimization</h3>
-            <p>
-              Increase your visibility on search engines with our data-driven
-              SEO strategies.
-            </p>
-            <a href="#">Get Audit &rarr;</a>
+          <div class="card" data-editable data-item-type="skill">
+            <h3>Application Development</h3>
+            <p>Flutter for mobile development, Unity for game development</p>
+            <div class="btn-group">
+              <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+              <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+            </div>
           </div>
+          <!-- card4 -->
+          <div class="card" data-editable data-item-type="skill">
+            <h3>Design & Simulation</h3>
+            <p>
+              Tinkercad, AutoCAD, Fritzing for circuit design and visualization
+            </p>
+            <div class="btn-group">
+              <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+              <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+            </div>
+          </div>
+          <!-- card5 -->
+          <div class="card" data-editable data-item-type="skill">
+            <h3>Backend & Databases</h3>
+            <p>Firebase for real-time database and backend services</p>
+            <div class="btn-group">
+              <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+              <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+            </div>
+          </div>
+          <!-- card6 -->
+          <div class="card" data-editable data-item-type="skill">
+            <h3>Tools & Platforms</h3>
+            <p>
+              Git, Visual Studio Code, Android Studio, Unity IDE, Arduino IDE
+            </p>
+            <div class="btn-group">
+              <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+              <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+            </div>
+          </div>
+        </div>
+        <!-- empty state -->
+        <div id="noSkillsFound" class="text-center py-12 hidden">
+          <p class="text-gray-500 dark:text-gray-400 text-lg">
+            No skills found
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-12 md:py-20">
+      <div class="container">
+        <!-- title -->
+        <div class="text-center mb-12">
+          <h2 class="title">Featured Projects</h2>
+          <p>Showcasing my innovative technology solutions and applications</p>
+        </div>
+        <!-- search -->
+        <div class="flex justify-center mb-8">
+          <input
+            type="text"
+            id="projectsSearch"
+            placeholder="Search projects by name"
+            class="w-full max-w-md px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- wrapper -->
+        <div
+          class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          id="projectsGrid"
+        >
+          <!-- project1 -->
+          <div
+            class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+            data-editable
+            data-item-type="project"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-blue-200 to-blue-100 flex items-center justify-center"
+            >
+              <img
+                src="../images/glucospecs.png"
+                alt="Glucospecs Project"
+                class="w-32 h-auto object-contain"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22><rect fill=%22%23e0e7ff%22 width=%22200%22 height=%22150%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%231e40af%22>Glucospecs</text></svg>'
+                "
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-black dark:text-white font-bold mb-2">
+                Glucospecs
+              </h3>
+              <p class="text-black/70 dark:text-white/70 text-sm mb-4">
+                IoT glucose monitoring device with integrated systems and
+                sensors for health tracking.
+              </p>
+              <a href="#" class="text-blue-600 font-medium hover:text-blue-700"
+                >Learn More →</a
+              >
+              <div class="btn-group">
+                <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+                <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- project2 -->
+          <div
+            class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+            data-editable
+            data-item-type="project"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-green-200 to-green-100 flex items-center justify-center"
+            >
+              <img
+                src="../images/pet-peeve-logo.png"
+                alt="Pet Peeve Project"
+                class="w-32 h-auto object-contain"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22><rect fill=%22%23dcfce7%22 width=%22200%22 height=%22150%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23166534%22>Pet Peeve</text></svg>'
+                "
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-black dark:text-white font-bold mb-2">
+                Pet Peeve
+              </h3>
+              <p class="text-black/70 dark:text-white/70 text-sm mb-4">
+                Interactive robot application for pet care with embedded systems
+                and automation.
+              </p>
+              <a href="#" class="text-blue-600 font-medium hover:text-blue-700"
+                >Learn More →</a
+              >
+              <div class="btn-group">
+                <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+                <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- project3 -->
+          <div
+            class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300"
+            data-editable
+            data-item-type="project"
+          >
+            <div
+              class="h-48 bg-gradient-to-br from-cyan-200 to-cyan-100 flex items-center justify-center"
+            >
+              <img
+                src="../images/ice-spikes-logo.png"
+                alt="Ice Spikes Project"
+                class="w-32 h-auto object-contain"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 150%22><rect fill=%22%23cffafe%22 width=%22200%22 height=%22150%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2216%22 fill=%22%23164e63%22>Ice Spikes</text></svg>'
+                "
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-black dark:text-white font-bold mb-2">
+                Ice Spikes
+              </h3>
+              <p class="text-black/70 dark:text-white/70 text-sm mb-4">
+                Game development project showcasing advanced graphics and
+                interactive gameplay mechanics.
+              </p>
+              <a href="#" class="text-blue-600 font-medium hover:text-blue-700"
+                >Learn More →</a
+              >
+              <div class="btn-group">
+                <button class="edit-btn btn--blue" onclick="handleEdit(this)">Edit</button>
+                <button class="delete-btn btn--blue" onclick="handleDelete(this)">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- empty state -->
+        <div id="noProjectsFound" class="text-center py-12 hidden">
+          <p class="text-gray-500 dark:text-gray-400 text-lg">
+            No projects found
+          </p>
         </div>
       </div>
     </section>
@@ -141,19 +325,14 @@
       <div class="container">
         <!-- wrapper -->
         <div class="grid grid-cols-1 gap-12 items-center lg:grid-cols-2">
-          <img
-            class="rounded-xl shadow-md object-cover"
-            src="../images/about-home.webp"
-            alt="2 people working together"
-          />
           <!-- details -->
           <div>
-            <h2 class="title">About Our Company</h2>
+            <h2 class="title">About Me</h2>
             <p class="mb-6">
-              Founded in 2025, we help businesses transform their ideas into
-              reality through cutting-edge technology and expert consulting
-              services. Our team of 50+ professionals delivers measurable
-              results.
+              I'm a Computer Engineering student at STI College San Pablo with a
+              passion for technology, innovation, and problem-solving. I'm
+              driven by the desire to create impactful solutions that make a
+              difference in the world.
             </p>
             <ul>
               <!-- 1 -->
@@ -172,7 +351,7 @@
                 >
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                <p>10+ years combined industry experience</p>
+                <p>Bachelor of Science in Computer Engineering (STI College)</p>
               </li>
               <!-- 2 -->
               <li>
@@ -190,7 +369,10 @@
                 >
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                <p>50+ successful projects delivered</p>
+                <p>
+                  Internal Vice President of Amplified Computer Engineering
+                  Society
+                </p>
               </li>
               <!-- 3 -->
               <li>
@@ -208,10 +390,19 @@
                 >
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                <p>Client-focused approach with 24/7 support</p>
+                <p>Multiple awards in innovation and technology competitions</p>
               </li>
             </ul>
-            <a href="#" class="btn btn--blue">Learn more About Us</a>
+            <a href="#experience" class="btn btn--blue"
+              >Learn More About My Journey</a
+            >
+          </div>
+          <div class="flex justify-center">
+            <img
+              class="object-cover mx-auto"
+              src="../images/Screenshot_2026-03-30_082639-removebg-preview.png"
+              alt="About Rhafael"
+            />
           </div>
         </div>
       </div>
@@ -219,42 +410,39 @@
 
     <section class="py-12 md:py-20">
       <div class="container">
-        <h2 class="title text-center">Client Testimonials</h2>
+        <h2 class="title text-center">Achievements & Awards</h2>
         <!-- wrapper -->
         <div class="max-w-3xl mx-auto">
           <div class="testimonialSlider">
             <!-- 1 -->
             <div class="testimonialItem">
-              <img src="../images/testimonials-1.webp" alt="Sarah Johnson" />
+              <h6>Think Quest 2025 – Local Level</h6>
               <p>
-                "The team delivered our project ahead of schedule with
-                exceptional quality. Our online sales increased by 120% within
-                three months!"
+                Champion in the local level of the prestigious Tagisan ng Talino
+                competition, demonstrating excellence in problem-solving and
+                intellectual capability.
               </p>
-              <h6>Sarah Johnson</h6>
-              <small>Marketing Director, TechCorp</small>
+              <small>March 5, 2025</small>
             </div>
             <!-- 2 -->
             <div class="testimonialItem">
-              <img src="../images/testimonials-2.webp" alt="Michael Chen" />
+              <h6>CPE Quest 2025 – Best Innovation</h6>
               <p>
-                "From design to deployment, their attention to detail was
-                impressive. They became true partners in our digital
-                transformation journey."
+                Recognized for the most innovative project in the Innovatrix
+                category at the CPE Quest competition "Innovating Beyond Limits"
+                event.
               </p>
-              <h6>Michael Chen</h6>
-              <small>CEO, StartupHub</small>
+              <small>April 2, 2025</small>
             </div>
             <!-- 3 -->
             <div class="testimonialItem">
-              <img src="../images/testimonials-3.webp" alt="Emma Rodriguez" />
+              <h6>College Fair & Symposium Award</h6>
               <p>
-                "Their SEO strategy tripled our organic traffic in 6 months.
-                We've seen a dramatic improvement in lead quality and conversion
-                rates."
+                Awarded Most Innovative Design Project at the College Fair and
+                Symposium, recognizing outstanding engineering and design
+                excellence.
               </p>
-              <h6>Emma Rodriguez</h6>
-              <small>CMO, GrowthSolutions</small>
+              <small>November 6, 2024</small>
             </div>
           </div>
           <!-- controls -->
@@ -283,18 +471,18 @@
       </div>
     </section>
 
-    <section class="py-12 md:py-20">
+    <section id="experience" class="py-12 md:py-20">
       <div class="container">
         <!-- wrapper -->
         <div class="max-w-200 mx-auto">
-          <h2 class="title text-center">Events</h2>
+          <h2 class="title text-center">Education & Certifications</h2>
           <!-- links -->
           <div
             class="flex gap-5 justify-center bg-blue-500 p-5 text-white rounded-3xl mb-10"
           >
-            <h6 class="eventTab active" id="tabs-1">Upcoming</h6>
-            <h6 class="eventTab" id="tabs-2">Past</h6>
-            <h6 class="eventTab" id="tabs-3">Features</h6>
+            <h6 class="eventTab active" id="tabs-1">Education</h6>
+            <h6 class="eventTab" id="tabs-2">Certifications</h6>
+            <h6 class="eventTab" id="tabs-3">Leadership</h6>
           </div>
           <!-- content -->
           <div>
@@ -303,24 +491,19 @@
               <div class="eventItemWrap">
                 <!-- 1 -->
                 <div class="eventCard">
-                  <h5>Digital Transformation Webinar — March 15, 2026</h5>
+                  <h5>Bachelor of Science in Computer Engineering</h5>
                   <p>
-                    Learn the latest strategies in digital transformation for
-                    businesses of all sizes.
+                    STI College San Pablo | Year Covered: 2025 - 2026. Pursuing
+                    comprehensive knowledge in software development, hardware
+                    systems, and embedded computing.
                   </p>
                 </div>
                 <!-- 2 -->
                 <div class="eventCard">
-                  <h5>UI/UX Workshop - April 10, 2026</h5>
+                  <h5>Science, Technology, Engineering, and Mathematics</h5>
                   <p>
-                    Hands-on session for creating user-friendly web interfaces.
-                  </p>
-                </div>
-                <!-- 3 -->
-                <div class="eventCard">
-                  <h5>SEO Strategy Bootcamp — May 5, 2026</h5>
-                  <p>
-                    Master the latest SEO techniques to boost online visibility.
+                    De La Salle Lipa | Year Covered: 2019 - 2020. Foundational
+                    education in STEM disciplines.
                   </p>
                 </div>
               </div>
@@ -330,24 +513,40 @@
               <div class="eventItemWrap">
                 <!-- 1 -->
                 <div class="eventCard">
-                  <h5>StartupHub Launch Event – Jan 2026</h5>
+                  <h5>Ethical Hacking Essentials (EHE)</h5>
                   <p>
-                    Showcased our latest project success stories with live
-                    demos.
+                    EC-Council | December 12, 2025. Understanding cybersecurity
+                    principles and ethical hacking practices.
                   </p>
                 </div>
                 <!-- 2 -->
                 <div class="eventCard">
-                  <h5>TechCorp Annual Meetup – Feb 2026</h5>
+                  <h5>
+                    Basic Occupational Safety and Health (BOSH) – Safety Officer
+                    2
+                  </h5>
                   <p>
-                    Shared insights on web development and marketing strategies.
+                    WilSafe Training Center | June 29, 2025. Advanced workplace
+                    safety certification.
                   </p>
                 </div>
                 <!-- 3 -->
                 <div class="eventCard">
-                  <h5>SEO Optimization Seminar – Dec 2025</h5>
+                  <h5>
+                    Basic Occupational Safety and Health (BOSH) – Safety Officer
+                    1
+                  </h5>
                   <p>
-                    Educational session on improving search engine performance.
+                    WilSafe Training Center | September 11, 2023. Foundation in
+                    occupational safety standards.
+                  </p>
+                </div>
+                <!-- 4 -->
+                <div class="eventCard">
+                  <h5>Java Fundamentals</h5>
+                  <p>
+                    Oracle Academy | June 24, 2023. Core programming language
+                    fundamentals and object-oriented principles.
                   </p>
                 </div>
               </div>
@@ -357,17 +556,20 @@
               <div class="eventItemWrap">
                 <!-- 1 -->
                 <div class="eventCard">
-                  <h5>AI-Powered Analytics Webinar – March 2026</h5>
+                  <h5>Internal Vice President</h5>
                   <p>
-                    Exclusive session on integrating AI into business analytics.
+                    Amplified Computer Engineering Society, STI College San
+                    Pablo | 2025–Present. Leading internal operations and member
+                    engagement for the engineering society.
                   </p>
                 </div>
                 <!-- 2 -->
                 <div class="eventCard">
-                  <h5>Client Success Spotlight – Jan 2026</h5>
+                  <h5>Active Competition Participant</h5>
                   <p>
-                    Celebrating our clients’ digital achievements with
-                    interactive demos.
+                    Participating in prestigious innovation competitions
+                    including Think Quest and CPE Quest, demonstrating
+                    commitment to continuous learning and excellence.
                   </p>
                 </div>
               </div>
@@ -386,8 +588,7 @@
           <div
             class="bg-gray-50 dark:bg-gray-800 p-8 rounded-xl h-fit md:w-1/2"
           >
-            <h5>Our Office</h5>
-            <!-- address -->
+            <h5>Contact Information</h5>
             <ul class="contactDetail">
               <li>
                 <svg
@@ -410,8 +611,8 @@
               </li>
               <li>
                 <h6>Address</h6>
-                <p>123 Business Avenue</p>
-                <p>San Francisco, CA 94107</p>
+                <p>Purok 3, Brgy. San Agustin</p>
+                <p>Tiaong, Quezon, Philippines</p>
               </li>
             </ul>
             <!-- phone -->
@@ -436,7 +637,7 @@
               </li>
               <li>
                 <h6>Phone</h6>
-                <p>+1 (555) 123-4567</p>
+                <p>+63 949 484 52990</p>
               </li>
             </ul>
             <!-- email -->
@@ -460,22 +661,14 @@
               </li>
               <li>
                 <h6>Email</h6>
-                <p>hello@myapp.com</p>
+                <p>rhafaelvillones16@gmail.com</p>
               </li>
             </ul>
-            <h6 class="mb-6">Business Hours</h6>
-            <ul class="contactHours">
-              <li><p>Monday - Friday</p></li>
-              <li><p>9:00 AM - 2:00PM</p></li>
-            </ul>
-            <ul class="contactHours">
-              <li><p>Saturday</p></li>
-              <li><p>10:00 AM - 2:00PM</p></li>
-            </ul>
-            <ul class="contactHours">
-              <li><p>Sunday</p></li>
-              <li><p>Closed</p></li>
-            </ul>
+            <h6 class="mb-6">Availability</h6>
+            <p>
+              Available for freelance projects and full-time opportunities. Open
+              to discuss collaboration on innovative technology solutions.
+            </p>
           </div>
           <!-- form -->
           <form
@@ -497,55 +690,207 @@
               <label>Message</label>
               <textarea rows="4"></textarea>
             </div>
-            <button class="btn btn--blue w-full">Send Messages</button>
+            <button class="btn btn--blue w-full">Send Message</button>
           </form>
         </div>
       </div>
     </section>
 
-    <footer class="pt-12 bg-gray-800">
+    <!-- edit -->
+    <section class="edit py-12 md:py-20 bg-gray-100 dark:bg-gray-800">
+      <div class="container">
+        <div class="editWrapper max-w-2xl mx-auto">
+          <!-- header edit -->
+          <h2 class="title text-center mb-8">Edit Website & Add Content</h2>
+
+          <form
+            id="heroForm"
+            class="mb-8 bg-white dark:bg-gray-700 p-6 rounded-lg"
+          >
+            <h3 class="font-semibold mb-4">Update Hero Section</h3>
+            <textarea
+              id="heroDesc"
+              placeholder="Hero Section Description"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded mb-3 dark:bg-gray-600 dark:text-white"
+              rows="4"
+            ></textarea>
+            <button type="submit" class="add-btn btn btn--blue w-full">
+              Update Hero Section
+            </button>
+          </form>
+
+          <form
+            id="aboutForm"
+            class="mb-8 bg-white dark:bg-gray-700 p-6 rounded-lg"
+          >
+            <h3 class="font-semibold mb-4">Update About Section</h3>
+            <textarea
+              id="newAbout"
+              placeholder="About Section"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded mb-3 dark:bg-gray-600 dark:text-white"
+              rows="4"
+            ></textarea>
+            <button type="submit" class="add-btn btn btn--blue w-full">
+              Update About
+            </button>
+          </form>
+
+          <!-- add skill -->
+          <form
+            id="skillForm"
+            class="mb-8 bg-white dark:bg-gray-700 p-6 rounded-lg"
+          >
+            <h3 class="font-semibold mb-4">Add Skill</h3>
+            <input
+              id="sTitle"
+              placeholder="Skill Title"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded mb-3 dark:bg-gray-600 dark:text-white"
+            />
+            <textarea
+              id="sDesc"
+              placeholder="Skill Description"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded mb-3 dark:bg-gray-600 dark:text-white"
+              rows="3"
+            ></textarea>
+            <button type="submit" class="add-btn btn btn--blue w-full">
+              Add Skill
+            </button>
+          </form>
+
+          <!-- add featured project -->
+          <form
+            id="projectForm"
+            class="mb-8 bg-white dark:bg-gray-700 p-6 rounded-lg"
+          >
+            <h3 class="font-semibold mb-4">Add Featured Project</h3>
+            <input
+              id="pTitle"
+              placeholder="Project Title"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded mb-3 dark:bg-gray-600 dark:text-white"
+            />
+            <textarea
+              id="pDesc"
+              placeholder="Project Description"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded mb-3 dark:bg-gray-600 dark:text-white"
+              rows="3"
+            ></textarea>
+            <input
+              id="pImg"
+              placeholder="Image URL"
+              class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded mb-3 dark:bg-gray-600 dark:text-white"
+            />
+            <button type="submit" class="add-btn btn btn--blue w-full">
+              Add Project
+            </button>
+          </form>
+
+          <!-- theme -->
+          <form
+            id="themeForm"
+            class="mb-8 bg-white dark:bg-gray-700 p-6 rounded-lg"
+          >
+            <h3 class="font-semibold mb-4">Customize Theme</h3>
+            <div class="flex gap-4 items-center mb-4">
+              <label for="primaryColor" class="font-medium"
+                >Primary Color:</label
+              >
+              <input
+                type="color"
+                id="primaryColor"
+                class="w-16 h-10 rounded cursor-pointer"
+                value="#2563eb"
+              />
+            </div>
+            <button type="submit" class="add-btn btn btn--blue w-full">
+              Apply Theme
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-12 bg-white dark:bg-gray-900 text-black dark:text-white">
       <div class="container">
         <!-- wrapper -->
         <div
-          class="grid grid-cols-1 gap-8 border-b border-b-white/20 md:grid-cols-2 lg:grid-cols-4"
+          class="grid grid-cols-1 gap-8 border-b border-b-black/10 dark:border-b-white/20 md:grid-cols-2 lg:grid-cols-4"
         >
           <!-- 1 -->
           <div>
             <div class="flex items-center gap-2">
-              <img
-                class="size-8"
-                src="../images/apple-touch-icon.webp"
-                alt="logo"
-              />
-              <span class="text-xl font-black text-white">MyApp</span>
+              <span class="text-xl font-black text-black dark:text-white"
+                >Rhafael.V Portfolio</span
+              >
             </div>
-            <p class="text-white/70 mt-4">
-              We create digital experiences that help businesses grow and
-              succeed in the modern world.
+            <p class="text-black/60 dark:text-white/70 mt-4">
+              Computer Engineering student creating innovative solutions through
+              technology, embedded systems, and software development.
             </p>
           </div>
           <!-- 2 -->
           <div>
-            <h5>Quick Links</h5>
+            <h5 class="text-black dark:text-white mb-3">Navigation</h5>
             <ul class="footerLink">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li>
+                <a
+                  href="#home"
+                  class="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#about"
+                  class="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#skills"
+                  class="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white"
+                  >Skills</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#experience"
+                  class="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white"
+                  >Experience</a
+                >
+              </li>
             </ul>
           </div>
           <!-- 3 -->
           <div>
-            <h5>Services</h5>
+            <h5 class="text-black dark:text-white mb-3">Technology Stack</h5>
             <ul class="footerLink">
-              <li><a href="#webdev">Web Development</a></li>
-              <li><a href="#ui/ux">UI/UX Design</a></li>
-              <li><a href="#seo">SEO Optimization</a></li>
+              <li>
+                <a
+                  href="#"
+                  class="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white"
+                  >Programming Languages</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white"
+                  >Embedded Systems</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-black/70 dark:text-white/70 hover:text-black dark:hover:text-white"
+                  >Application Development</a
+                >
+              </li>
             </ul>
           </div>
           <!-- 4 -->
           <div>
-            <h5>Contact Us</h5>
+            <h5 class="text-black dark:text-white mb-3">Connect</h5>
             <ul class="footerDetail">
               <li>
                 <svg
@@ -554,22 +899,21 @@
                   height="20"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#9ca3af"
+                  stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="lucide lucide-map-pin-icon lucide-map-pin"
+                  class="lucide lucide-mail-icon lucide-mail text-black/70 dark:text-white/70"
                 >
-                  <path
-                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
-                  />
-                  <circle cx="12" cy="10" r="3" />
+                  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
                 </svg>
               </li>
               <li>
-                <h6>Address</h6>
-                <p>123 Business Avenue</p>
-                <p>San Francisco, CA 94107</p>
+                <h6 class="text-black dark:text-white">Email</h6>
+                <p class="text-black/80 dark:text-white/80">
+                  rhafaelvillones16@gmail.com
+                </p>
               </li>
             </ul>
             <ul class="footerDetail">
@@ -580,11 +924,11 @@
                   height="20"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#9ca3af"
+                  stroke="currentColor"
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="lucide lucide-phone-icon lucide-phone"
+                  class="lucide lucide-phone-icon lucide-phone text-black/70 dark:text-white/70"
                 >
                   <path
                     d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
@@ -592,43 +936,25 @@
                 </svg>
               </li>
               <li>
-                <h6>Phone</h6>
-                <p>+1 (555) 123-4567</p>
-              </li>
-            </ul>
-            <ul class="footerDetail">
-              <li>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#9ca3af"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-mail-icon lucide-mail"
-                >
-                  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                </svg>
-              </li>
-              <li>
-                <h6>Email</h6>
-                <p>hello@myapp.com</p>
+                <h6 class="text-black dark:text-white">Phone</h6>
+                <p class="text-black/80 dark:text-white/80">
+                  +63 949 484 52990
+                </p>
               </li>
             </ul>
           </div>
         </div>
         <!-- social -->
         <div
-          class="flex flex-col items-center justify-between py-8 text-white/70 md:flex-row"
+          class="flex flex-col items-center justify-between py-8 text-black/60 dark:text-white/70 md:flex-row"
         >
-          <small>&copy; 2025 MyApp. All rights reserved.</small>
-          <ul class="footerSocial">
-            <li>
-              <a href="#">
+          <small>&copy; 2026 Rhafael Ruiz Villones. All rights reserved.</small>
+          <ul class="footerSocial space-x-4">
+            <li class="inline-block">
+              <a
+                href="#"
+                class="text-black/60 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors"
+              >
                 <svg
                   stroke="currentColor"
                   fill="currentColor"
@@ -645,8 +971,11 @@
                 </svg>
               </a>
             </li>
-            <li>
-              <a href="#">
+            <li class="inline-block">
+              <a
+                href="#"
+                class="text-black/60 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors"
+              >
                 <svg
                   stroke="currentColor"
                   fill="currentColor"
@@ -663,8 +992,11 @@
                 </svg>
               </a>
             </li>
-            <li>
-              <a href="#">
+            <li class="inline-block">
+              <a
+                href="#"
+                class="text-black/60 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors"
+              >
                 <svg
                   stroke="currentColor"
                   fill="currentColor"
@@ -681,8 +1013,11 @@
                 </svg>
               </a>
             </li>
-            <li>
-              <a href="#">
+            <li class="inline-block">
+              <a
+                href="#"
+                class="text-black/60 dark:text-white/70 hover:text-black dark:hover:text-white transition-colors"
+              >
                 <svg
                   stroke="currentColor"
                   fill="currentColor"
@@ -710,5 +1045,6 @@
     <script src="../js/mode.js"></script>
     <script src="../js/slider.js"></script>
     <script src="../js/tab.js"></script>
+    <script src="../js/edit.js"></script>
   </body>
 </html>

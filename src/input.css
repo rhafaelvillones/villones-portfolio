@@ -65,14 +65,10 @@
     @apply bg-white dark:bg-gray-900;
   }
   .headerNav ul {
-    @apply flex flex-col gap-5 fixed w-full top-26 text-left items-start overflow-hidden right-0 h-0 opacity-0 duration-300 
-    /* tablet - desktop */
-    md:opacity-100 md:flex-row md:items-center md:top-auto md:h-auto md:static md:shadow-none;
+    @apply flex flex-col gap-5 fixed w-full top-26 text-left items-start overflow-hidden right-0 h-0 opacity-0 duration-300 md:opacity-100 md:flex-row md:items-center md:top-auto md:h-auto md:static md:shadow-none;
   }
   .headerNav ul.open {
-    @apply h-fit opacity-100 bg-white dark:bg-gray-900 shadow-md w-full top-22 px-4 pb-3 duration-300
-      /* tablet - desktop */
-    md:shadow-none md:px-0 md:pb-0;
+    @apply h-fit opacity-100 bg-white dark:bg-gray-900 shadow-md w-full top-20 px-4 pb-3 duration-300 md:shadow-none md:px-0 md:pb-0;
   }
   .toggleMenu span {
     @apply inline-block w-5 h-0.5 rounded-xl bg-black/80 dark:bg-white/80;
@@ -87,44 +83,57 @@
     @apply -rotate-45 -translate-y-1;
   }
   .toggleMenu {
-    @apply flex flex-col gap-1
-      /* tablet - desktop */ 
-    md:hidden;
+    @apply flex flex-col gap-1 md:hidden;
   }
   .transparent {
     @apply hidden;
   }
   .transparent.open {
-    @apply block fixed h-screen w-full backdrop-blur-sm left-0 top-75 duration-300 overflow-y-hidden;
+    @apply block fixed h-screen w-full backdrop-blur-sm left-0 top-80 duration-300 overflow-y-hidden;
   }
   .title {
     @apply mt-2 mb-4 leading-10;
   }
   .btn {
-    @apply inline-block px-6 py-3 rounded-lg font-medium w-full text-center md:w-auto;
+    @apply inline-block px-6 py-3 rounded-lg font-medium w-full text-center md:w-auto transition-all duration-200 ease-in-out;
   }
   .btn--blue {
-    @apply bg-blue-600 text-white hover:bg-blue-700;
+    @apply bg-blue-600 text-white hover:bg-blue-700 active:scale-95;
   }
   .btn--gray {
-    @apply border border-gray-300 hover:bg-gray-100 hover:text-black/80;
+    @apply border border-gray-300 hover:bg-gray-100 hover:text-black/80 transition-all duration-200;
+  }
+  .btn-group {
+    @apply flex gap-2 mt-4;
+  }
+  .btn-group .btn--blue {
+    @apply text-sm px-3 py-1 flex-1;
   }
   .card,
   .eventCard {
-    @apply bg-white dark:bg-gray-800 dark:text-white p-8 rounded-xl shadow-md;
+    @apply bg-white dark:bg-gray-800 dark:text-white p-8 rounded-xl shadow-md transition-all duration-300 ease-in-out;
+  }
+  .card:hover {
+    @apply shadow-lg;
   }
   .card img {
     @apply size-16 mb-6;
   }
   .card h3,
   .eventCard h5 {
-    @apply font-semibold mb-3 text-blue-700;
+    @apply font-semibold mb-3;
+    color: #2563eb;
   }
   .card p {
     @apply mb-5;
   }
   .card a {
-    @apply text-blue-600 font-medium hover:text-blue-700;
+    font-weight: 500;
+    color: #2563eb;
+    @apply transition-opacity duration-200;
+  }
+  .card a:hover {
+    opacity: 0.8;
   }
   #about ul li {
     @apply flex gap-2 mb-4;
@@ -198,5 +207,35 @@
   }
   .footerSocial li {
     @apply text-white/60 hover:text-white;
+  }
+  #skillsSearch,
+  #projectsSearch {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  #skillsSearch:focus,
+  #projectsSearch:focus {
+    @apply shadow-md;
+  }
+  #noSkillsFound,
+  #noProjectsFound {
+    @apply py-12 text-center;
+  }
+  @keyframes slideOut {
+    to {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+  }
+  [data-editable] {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  .btn--blue:focus-visible {
+    @apply outline-2 outline-offset-2;
+    outline-color: #2563eb;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply outline-2 outline-offset-2;
+    outline-color: #2563eb;
   }
 }
